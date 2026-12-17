@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "brand_roadmap": "pixel-barista",
+  "law": "One unified Style DNA across an entire game worldview (interiors, exteriors, flora, props, water, characters, pets). Never mix styles by indoor vs outdoor.",
+  "styles": [
+    {
+      "id": "storybook-ink",
+      "name": "Storybook Ink (Crisp 1px Espresso-Plum Outlines + Outlineless Grounds)",
+      "scale_ortho_px_per_m": 32.0,
+      "recommended_char_height_px": 57,
+      "structural_outline_hex": "#2b1d20",
+      "pure_black_banned": true,
+      "craft_twins": [
+        {
+          "id": "sakura_cafe",
+          "native_256x144": "storybook-ink/craft_twin_sakura_cafe_256x144.png",
+          "point_1344x756": "storybook-ink/craft_twin_sakura_cafe_1344x756.png",
+          "materials": [
+            "blossom foliage",
+            "gnarled bark",
+            "herringbone hardwood",
+            "checkered tile",
+            "wood paneling",
+            "ceramic tableware"
+          ]
+        },
+        {
+          "id": "tavern_hearth",
+          "native_256x144": "storybook-ink/craft_twin_tavern_hearth_256x144.png",
+          "point_1344x756": "storybook-ink/craft_twin_tavern_hearth_1344x756.png",
+          "materials": [
+            "stone masonry",
+            "warm plaster",
+            "timber beams",
+            "hearth firelight",
+            "wood planks",
+            "leaded glass"
+          ]
+        }
+      ],
+      "starter_asset_pack": "../asset-shuffler/manifest.json"
+    },
+    {
+      "id": "painterly-woodland",
+      "name": "Painterly Woodland (Double-Key Hue-Shifted Brushwork + Soft Selout)",
+      "scale_ortho_px_per_m": 24.0,
+      "recommended_char_height_px": 44,
+      "structural_outline_hex": "hue-shifted soft selout (warm umber / plum-slate / pine-indigo)",
+      "pure_black_banned": true,
+      "craft_twins": [
+        {
+          "id": "morning_cascade",
+          "native_256x144": "painterly-woodland/craft_twin_morning_cascade_256x144.png",
+          "point_1344x756": "painterly-woodland/craft_twin_morning_cascade_1344x756.png",
+          "materials": [
+            "faceted mossy cliffs",
+            "stepped waterfall & plunge pool",
+            "pebble creek",
+            "rope bridge timber",
+            "stone steps",
+            "olive meadow & pines"
+          ]
+        }
+      ],
+      "character_harmony_sample": "painterly-woodland/sample_painterly_char_idle_48x48.png"
+    }
+  ]
+}
