@@ -9,16 +9,19 @@ You do **not** need Blender or 3D modeling software to author pixel-accurate `2:
 | Tier | Logical Canvas | `ortho-px/m` | Hero Character Height | Domino Tile Count (`256×144`) | Best For |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Tier S (Crisp Single-Screen)** | `640×360` | `24.0` | `~44px` (`48×48` cell) | **9 tiles** (`3×3`) | Nature trails, waterfalls, cozy rooms, fast iteration |
-| **Tier M (Medium Interior/Exterior)** | `960×540` | `24.0–32.0` | `~44–57px` | **25 tiles** (`5×5`) | Taverns, courtyard bridges, shops + surrounding garden |
-| **Tier L (Multi-Screen Flagship)** | `1920×1280` | `32.0` | `~57px` (`64×64` cell) | Multi-screen domino + lossless `5.25×` prop layers | Coastal cafes, town plazas, multi-room hubs |
+| **Tier M (Medium District)** | `960×540` | `32.0` | `~57px` (`64×64` cell) | **25 tiles** (`5×5`) | Taverns, courtyard bridges, cozy 3-shop corners |
+| **Tier M+ (Rich City High Street)** | `1280×720` | `32.0` | `~57px` (`64×64` cell) | **~36–42 tiles** | Multi-shop European high streets (6–8 bespoke facades, circular corner boutique + canal promenade!) |
+| **Tier L (Multi-Screen Flagship)** | `1920×1280` | `32.0` | `~57px` (`64×64` cell) | Multi-screen domino + lossless `5.25×` prop layers | Mega coastal cafes, town hubs, multi-room interiors |
 
 ---
 
-## 2. Exact `2:1` True Isometric Orthographic Camera Math
-- `azimuth = 45°` (`Math.PI / 4`), `elevation = atan(1 / sqrt(2)) ≈ 35.2644°`.
+## 2. Exact `2:1` Pixel-Art Dimetric Orthographic Camera Math (Verified `< 0.000001 px` Drift!)
+- `azimuth = 45°` (`Math.PI / 4`), **`elevation = 30.000°`** (`1 / sin(30°) === 2.000000` exact screen diamond! Do NOT use `35.264°` which yields `1.732:1`!).
+- Exact Three.js camera position: **`camera.position.set(d, d * Math.sqrt(2 / 3), d)`**, `camera.lookAt(0, 0, 0)`.
 - `frustumHalfW = (LOGICAL_W / 2) / ORTHO_PX_PER_M`
 - `frustumHalfH = (LOGICAL_H / 2) / ORTHO_PX_PER_M`
-- Check gate: `Math.abs(iso_2to1_ratio - 2.0) < 0.005` (`0.000000 px` ortho projection drift!).
+- **ALWAYS call `camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);`** BEFORE calling `Vector3.project(camera)`!
+- Check gate: **`Math.max(|Δu_x| - 2|Δv_x|, |Δu_z| - 2|Δv_z|) < 0.001 px`** on BOTH X and Z ground axes!
 
 ---
 
@@ -29,7 +32,7 @@ You do **not** need Blender or 3D modeling software to author pixel-accurate `2:
 | `01_color.png` | RGB | Hue-shifted daylight blockout (warm sun key + cool plum/indigo bounce — NEVER flat grey clay!) |
 | `02_hard_mask.png` | L (`0/255`) | Optional Double-Key mask: `255` = keep sharp (bridges, stairs, counters, lanterns, benches), `0` = softly break 3D edges (rocks, grass, foliage) |
 | `05_walk_nav.png` | RGB | `R` = continuous SDF (`128 + sdf*2`, `>=128` walkable), `G` = `elev_px * 4` (stairs/bridges/decks), `B` = surface material ID |
-| `05_depth16.png` | RGBA | `R` = `floor(D/2)`, `G` = tag (`0` solid, `128` canopy `2×2` Bayer X-Ray, `255` ankle), `B` = `(floor(D)&1)*255`, `A` = `0/255` |
+| `05_depth16.png` | RGBA | Overflow-safe `uint16` depth: `R = (D >> 8) & 255`, `B = D & 255` (`D = R*256 + B` up to `65,535px`, ZERO `510px` overflow on `540/720/1280px` scenes!), `G` = tag (`0` solid, `128` canopy `2×2` Bayer X-Ray, `255` ankle), `A` = `0/255` (inactive pixels strictly `RGBA=(0,0,0,0)`) |
 | `06_water_map.png` | RGB | `R` = zone (`0` dry, `32` swash, `96` plunge pool, `128` creek, `192` ocean, `224` rapids, `255` waterfall), `G` = shore SDF / waterfall height, `B` = obstacle distance |
 | `06_scene_meta.json` | JSON | Exact camera params, character pixel height, auto-derived `seats[]` (with facing direction), `interacts[]`, `portals[]`, and Sanity Gate report |
 

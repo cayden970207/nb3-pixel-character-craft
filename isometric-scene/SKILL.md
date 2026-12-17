@@ -39,7 +39,7 @@ Build studio-grade, zero-AI-flavor `2:1` isometric pixel-art game environments �
      - **Mode B (Zero-API Web Relay — Claude Code / Cursor / Gemini Web / Google Flow)**: Agent builds the exact `guide_1344x756.png` (Image 1) + `craft_twin_1344x756.png` (Image 2) + ready-to-copy prompt, tells the user where to save the downloaded image (`./scene_work/<tile>/raw.png`), and then automatically runs `domino_v52.py` extraction, alignment, seam-bridging, and QA!
 
 2. **Strict Workspace Isolation**: NEVER write user project outputs inside this Skill directory! Create a clean project folder inside the user's current working directory (e.g. `./iso_scenes/<scene_id>/`).
-3. **Mandatory Pilot Gate**: Always show the user **Stage 0 (3D Greybox + 6 Sanity Gates)** AND **Stage 2 (`C0` Single Hero Tile @ `300%` + 1:1 Character Scale Check)** BEFORE painting remaining tiles!
+3. **Mandatory Pilot Gate**: Always show the user **Stage 0 (3D Greybox + 6 Sanity Gates)** AND **Stage 1 (`C0` Single Hero Tile @ `300%` + 1:1 Character Scale Check)** BEFORE painting remaining tiles!
 
 ---
 
@@ -65,16 +65,18 @@ Build studio-grade, zero-AI-flavor `2:1` isometric pixel-art game environments �
 Read [references/threejs-greybox-contract.md](./references/threejs-greybox-contract.md) and start from [tools/threejs_7pass_template.html](./tools/threejs_7pass_template.html).
 - Export at exact logical size (`640×360 @ 24.0 ortho-px/m` or `960×540 / 1920×1280 @ 32.0 ortho-px/m`):
   1. `01_color.png` (hue-shifted daylight blockout — warm highlights, cool plum/indigo shadows, ZERO flat grey clay)
-  2. `05_walk_nav.png` (continuous SDF `>=128` walkable + `elev_z * 4` + surface material ID)
-  3. `05_depth16.png` (`R=floor(D/2)`, `G=0 solid / 128 canopy Bayer X-Ray / 255 ankle`, `B=parity`)
-  4. `06_water_map.png` (`R`: `0` dry, `96` pool, `128` creek, `192` ocean, `224` rapids, `255` waterfall)
-  5. `06_scene_meta.json` (auto-derived seats, interacts, portals, exact camera & character scale)
+  2. `02_hard_mask.png` (`L` binary `0/255`: `255` = sharp architectural props/facades, `0` = soft organic foliage/rocks for `--double-key`)
+  3. `05_walk_nav.png` (continuous SDF `>=128` walkable + `elev_z * 4` + surface material ID)
+  4. `05_depth16.png` (overflow-safe uint16 depth `D = R*256 + B` up to `65535px`, `G=0 solid / 128 canopy Bayer X-Ray / 255 ankle`, inactive pixels strictly `RGBA=(0,0,0,0)`)
+  5. `06_water_map.png` (`R`: `0` dry, `96` pool, `128` creek, `192` ocean, `224` rapids, `255` waterfall)
+  6. `06_scene_meta.json` (auto-derived seats, interacts, portals, exact `45°` azimuth / `30.0°` elevation camera & character scale)
 - **Verify all 6 Sanity Gates**: `iso_2to1_ratio == 2.000`, `void == 0`, `dry_water_overlap == 0`, `bfs_all_zones_connected`, `tree_trunk_clearance >= 0.35m`, `seat_stipple == 0`.
 
 ### Stage 1 — Initialize V5.2 Domino Workspace & Paint Hero Seed `C0` (Pilot Gate!)
 ```bash
 uv run --with pillow --with numpy python3 tools/domino_v52.py init \
   --guide ./scene_work/01_color.png \
+  --hard-mask ./scene_work/02_hard_mask.png \
   --out ./scene_work/domino \
   --double-key --erode-margin 12
 

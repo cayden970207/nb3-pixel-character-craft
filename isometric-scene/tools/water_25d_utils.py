@@ -85,16 +85,16 @@ def encode_depth_v2(
     occluder_tag: np.ndarray,
 ) -> np.ndarray:
     """
-    Encode V2.0 2.5D Depth RGBA PNG:
-      R: floor(D / 2)
+    Encode V2.1 Overflow-Safe 16-bit 2.5D Depth RGBA PNG (supports 640x360, 960x540, 1280x720, 1920x1280+!):
+      R: (D >> 8) & 255   (high byte of integer depth D in [0..65535])
+      B: D & 255          (low byte -> exact 1px precision: D = R * 256 + B, ZERO 510px cap!)
       G: tag (0=solid wall/rail/prop, 128=overhead canopy 2x2 Bayer X-Ray, 255=ankle foliage)
-      B: (floor(D) & 1) * 255 (exact 1px parity)
-      A: 255 if occluder else 0
+      A: 255 if occluder else 0 (inactive pixels strictly cleared to RGBA=(0,0,0,0)!)
     """
-    d_int = np.clip(np.floor(depth_d), 0, 510).astype(np.int32)
-    r = (d_int // 2).astype(np.uint8)
-    g = np.clip(occluder_tag, 0, 255).astype(np.uint8)
-    b = ((d_int & 1) * 255).astype(np.uint8)
+    d_int = np.clip(np.floor(depth_d), 0, 65535).astype(np.int32)
+    r = np.where(occluder_mask, (d_int >> 8) & 255, 0).astype(np.uint8)
+    g = np.where(occluder_mask, np.clip(occluder_tag, 0, 255), 0).astype(np.uint8)
+    b = np.where(occluder_mask, d_int & 255, 0).astype(np.uint8)
     a = np.where(occluder_mask, 255, 0).astype(np.uint8)
     return np.stack([r, g, b, a], axis=2)
 
@@ -103,13 +103,13 @@ def clear_seat_stipple(depth_rgba: np.ndarray, seat_boxes: list[tuple[int, int, 
     """
     Guaranteed 0-Stipple Seated-Actor Law:
     Clears overhanging G==128 canopy Bayer X-Ray tags inside seated sprite bounding boxes
-    so seated characters never flicker behind distant overhead branches.
+    to full RGBA=(0, 0, 0, 0) so seated characters never flicker behind distant overhead branches.
     """
     out = depth_rgba.copy()
     for x0, y0, x1, y1 in seat_boxes:
         sub = out[y0:y1, x0:x1]
         is_xray = (sub[:, :, 3] > 0) & (sub[:, :, 1] == 128)
-        sub[is_xray, 3] = 0
+        sub[is_xray] = 0
         out[y0:y1, x0:x1] = sub
     return out
 

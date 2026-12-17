@@ -10,8 +10,8 @@
 ## 2. 2.5D Depth Occlusion & `2×2` Bayer X-Ray Shader Contract
 Decode `05_depth16.png` (RGBA) per screen pixel `(x, y)`:
 ```glsl
-// Exact 1px-precision occluder depth D in [0..510]:
-float D_occ = depth_tex.r * 255.0 * 2.0 + (depth_tex.b > 0.5 ? 1.0 : 0.0);
+// Overflow-safe uint16 1px-precision occluder depth D in [0..65535]:
+float D_occ = depth_tex.r * 255.0 * 256.0 + depth_tex.b * 255.0;
 float D_actor = actor_foot_y + actor_elev_px; // Universal 2.5D depth formula
 
 bool occluded = (depth_tex.a > 0.5) && (D_occ > D_actor);
