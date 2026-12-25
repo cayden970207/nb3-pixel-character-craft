@@ -175,11 +175,28 @@ Make towns, teahouses, taverns, and classrooms feel genuinely alive without draw
 
 Works with **Antigravity**, **Claude Code**, **Cursor**, **Codex**, or standalone CLI + Gemini/Flow web!
 
+**Antigravity plugin / Antigravity 插件:**
+
+```bash
+agy plugin install https://github.com/cayden970207/nb3-pixel-character-craft
+```
+
+**Claude Code plugin / Claude Code 插件** (via the [Pixel Barista](https://github.com/cayden970207/pixel-barista) marketplace):
+
+```text
+/plugin marketplace add cayden970207/pixel-barista
+/plugin install nb3-pixel-character-craft@pixel-barista
+```
+
+> Claude Code has no built-in image generation, so it uses **Mode B** (Web Relay) unless you connect an image tool.
+
+**Or clone it as a skill folder / 或直接克隆为 Skill:**
+
 ```bash
 # Antigravity (global — one-line install)
 git clone https://github.com/cayden970207/nb3-pixel-character-craft.git ~/.gemini/config/skills/nb3-pixel-character-craft
 
-# Or project-local (.agents/skills/ — works across Antigravity / Claude Code / Cursor / Codex)
+# Or project-local (.agents/skills/ — works across Antigravity / Cursor / Codex)
 git clone https://github.com/cayden970207/nb3-pixel-character-craft.git ./.agents/skills/nb3-pixel-character-craft
 ```
 
@@ -233,6 +250,8 @@ See [references/engine-import-guide.md](./references/engine-import-guide.md) for
 
 ```text
 nb3-pixel-character-craft/
+├── .antigravity-plugin/           # Antigravity plugin manifest
+├── .claude-plugin/                # Claude Code plugin manifest
 ├── SKILL.md                       # V2 Agent Skill instructions, 3-perspective onboarding & dual-channel guide
 ├── README.md                      # Bilingual V2 visual tour & quickstart
 ├── LICENSE                        # Dual License: CC0-1.0 (art/starters/mannequins) + MIT (code)
