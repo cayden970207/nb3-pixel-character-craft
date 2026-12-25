@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "nb3-pixel-character-craft",
+  "displayName": "Nano Banana 3 Pixel Character Craft",
+  "version": "3.0.0",
+  "description": "Create game-ready pixel-art character and pet sprite sheets with Nano Banana 3, using bundled style starters, CC0 walk-cycle mannequins, and frame tools.",
+  "author": {
+    "name": "cayden970207",
+    "url": "https://github.com/cayden970207"
+  },
+  "homepage": "https://github.com/cayden970207/nb3-pixel-character-craft#readme",
+  "repository": "https://github.com/cayden970207/nb3-pixel-character-craft",
+  "license": "MIT AND CC0-1.0",
+  "keywords": ["pixel-art", "sprite-sheet", "character-animation", "game-assets", "nano-banana", "isometric", "godot"],
+  "logo": "starters/heroic_128/west_fantasy_starter.png",
+  "skills": "./",
+  "suggestedPrompts": [
+    "Restyle the studio_64 jp_urban starter into a café barista and make a topdown4 walk sprite sheet for Godot 4",
+    "Turn my character photo into a side2 side-scroller walk sprite sheet",
+    "Make an 8-direction walk sprite sheet of my cat with quad_iso8"
+  ]
+}

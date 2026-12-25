@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "nb3-pixel-character-craft",
+  "displayName": "Nano Banana 3 Pixel Character Craft",
+  "description": "Create game-ready pixel-art character and pet sprite sheets with Nano Banana 3, using bundled style starters, CC0 walk-cycle mannequins, and frame tools.",
+  "author": {
+    "name": "cayden970207",
+    "url": "https://github.com/cayden970207"
+  },
+  "homepage": "https://github.com/cayden970207/nb3-pixel-character-craft#readme",
+  "repository": "https://github.com/cayden970207/nb3-pixel-character-craft",
+  "license": "MIT AND CC0-1.0",
+  "keywords": ["pixel-art", "sprite-sheet", "character-animation", "game-assets", "nano-banana", "isometric", "godot"]
+}
